@@ -1,0 +1,7 @@
+order_id,date,item,qty,unit_price,channel
+1001,2026-12-01,Sourdough loaf,12,7.50,counter
+1002,2026-12-01,Croissant,30,3.25,counter
+1003,2026-12-01,Cinnamon roll,18,4.00,online
+1004,2026-12-02,Sourdough loaf,24,6.75,wholesale
+1005,2026-12-02,Baguette,10,4.50,counter
+1006,2026-12-02,Croissant,-2,3.25,counter

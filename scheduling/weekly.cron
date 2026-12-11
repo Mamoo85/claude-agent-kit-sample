@@ -1,0 +1,2 @@
+# Mondays 7:00 AM. Edit the folder path. Output goes to reports/run.log.
+0 7 * * 1 cd /home/you/bakery-agent && claude -p "/weekly-report" >> reports/run.log 2>&1

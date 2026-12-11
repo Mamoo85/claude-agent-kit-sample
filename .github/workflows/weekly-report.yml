@@ -1,0 +1,28 @@
+name: weekly-report
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # Mondays 12:00 UTC
+  workflow_dispatch:
+  push:
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Safety hook tests (free, no login needed)
+        run: python tests/test_hook.py
+      - name: Kit file checks
+        run: |
+          python -c "import json;json.load(open('.claude/settings.json'));print('settings.json valid')"
+          for f in CLAUDE.md SETUP.md RUNBOOK.md .claude/commands/weekly-report.md .claude/agents/order-checker.md scheduling/weekly.cron; do test -s "$f" && echo "ok $f"; done
+          ls data/orders_*.csv
+      - name: Run the report with Claude (only if a login token is set)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then echo "No token set: skipping Claude step"; exit 0; fi
+          npm install -g @anthropic-ai/claude-code
+          claude -p "/weekly-report"
+          cat reports/weekly-summary.md
